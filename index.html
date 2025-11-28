@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Table</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+        th {
+            cursor: pointer;
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<h3>Student Marks Table with Sorting & Filtering</h3>
+
+<!-- Filter Section -->
+<label>Filter by Subject:</label>
+<select id="subjectFilter">
+    <option value="All">All</option>
+    <option value="Math">Math</option>
+    <option value="Science">Science</option>
+    <option value="English">English</option>
+</select>
+
+<label>Min Score:</label>
+<input type="number" id="minScore" value="0">
+
+<label>Max Score:</label>
+<input type="number" id="maxScore" value="100">
+
+<button onclick="filterTable()">Apply Filter</button>
+
+<br><br>
+
+<!-- Table -->
+<table id="marksTable">
+    <thead>
+        <tr>
+            <th onclick="sortTable(0)">Student</th>
+            <th onclick="sortTable(1)">Subject</th>
+            <th onclick="sortTable(2)">Marks</th>
+        </tr>
+    </thead>
+
+    <tbody id="tableBody">
+    </tbody>
+</table>
+
+<script>
+    // Sample Data
+    let students = [
+        { name: "Ravi", subject: "Math", marks: 85 },
+        { name: "Sita", subject: "Science", marks: 92 },
+        { name: "Arun", subject: "English", marks: 74 },
+        { name: "Kavya", subject: "Math", marks: 67 },
+        { name: "Manoj", subject: "Science", marks: 88 }
+    ];
+
+    // Display Table Initially
+    function loadTable(data) {
+        let body = document.getElementById("tableBody");
+        body.innerHTML = "";
+
+        data.forEach(row => {
+            body.innerHTML += `
+                <tr>
+                    <td>${row.name}</td>
+                    <td>${row.subject}</td>
+                    <td>${row.marks}</td>
+                </tr>
+            `;
+        });
+    }
+
+    loadTable(students);
+
+    // Sorting Function
+    function sortTable(column) {
+        let rows = [...students];
+
+        rows.sort((a, b) => {
+            let valA = Object.values(a)[column];
+            let valB = Object.values(b)[column];
+
+            if (valA < valB) return -1;
+            if (valA > valB) return 1;
+            return 0;
+        });
+
+        students = rows;
+        loadTable(students);
+    }
+
+    // Filtering Function
+    function filterTable() {
+        let subject = document.getElementById("subjectFilter").value;
+        let min = parseInt(document.getElementById("minScore").value);
+        let max = parseInt(document.getElementById("maxScore").value);
+
+        let filtered = students.filter(s => {
+            return (subject === "All" || s.subject === subject) &&
+                   (s.marks >= min && s.marks <= max);
+        });
+
+        loadTable(filtered);
+    }
+</script>
+
+</body>
+</html>
